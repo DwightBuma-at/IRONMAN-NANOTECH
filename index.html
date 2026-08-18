@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Graduation Nanotech Hover</title>
+  <style>
+    :root {
+      --page-bg: #101217;
+      --card-bg: #171a20;
+      --text: #f4f1e8;
+      --muted: #a7adba;
+      --gold: #f8d76a;
+      --arc: #bdfcff;
+      --ease-nano: cubic-bezier(.45, 0, .12, 1);
+      --nano-duration: 3.6s;
+      --helmet-src: url("ironman-removebg-preview.png");
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 36px 18px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(214, 166, 55, .13), transparent 32%),
+        radial-gradient(circle at 84% 12%, rgba(120, 230, 255, .11), transparent 30%),
+        var(--page-bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .portfolio-card {
+      width: min(100%, 420px);
+    }
+
+    .graduation-photo {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--card-bg);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, .38);
+      isolation: isolate;
+      transition: box-shadow .42s var(--ease-nano);
+    }
+
+    .graduation-photo.is-transformed {
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .48), 0 0 34px rgba(110, 238, 255, .10);
+    }
+
+    .graduation-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: inherit;
+    }
+
+    /* Helmet rig: percentages are relative to the photo and tuned to the head only.
+       Adjust --helmet-x/y/w/h if the source portrait changes. */
+    .helmet-rig {
+      --helmet-x: 50%;
+      --helmet-y: 22.9%;
+      --helmet-w: 50%;
+      --helmet-h: 32.2%;
+      position: absolute;
+      left: var(--helmet-x);
+      top: var(--helmet-y);
+      width: var(--helmet-w);
+      height: var(--helmet-h);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .34));
+    }
+
+    .helmet-rig::before {
+      content: "";
+      position: absolute;
+      inset: 7% 4%;
+      opacity: 0;
+      border-radius: 48% 48% 45% 45%;
+      background:
+        linear-gradient(115deg, transparent 0 37%, rgba(255, 255, 255, .72) 48%, transparent 59%),
+        radial-gradient(circle at 50% 88%, rgba(116, 245, 255, .6), transparent 22%);
+      mix-blend-mode: screen;
+      transform: translateY(28%) scale(.92);
+      clip-path: polygon(11% 72%, 50% 96%, 89% 72%, 82% 30%, 50% 8%, 18% 30%);
+      transition: opacity 1.35s var(--ease-nano), transform var(--nano-duration) var(--ease-nano);
+    }
+
+    .graduation-photo.is-transformed .helmet-rig::before {
+      opacity: .52;
+      transform: translateY(0) scale(1);
+      transition-delay: .12s;
+    }
+
+    .helmet-piece {
+      position: absolute;
+      inset: 0;
+      opacity: .98;
+      z-index: 1;
+      background-image: var(--helmet-src);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: center;
+      transform: translateY(0) scale(1);
+      filter: saturate(1.16) contrast(1.08) brightness(1.06);
+      clip-path: inset(100% 0 0 0);
+      transition:
+        clip-path var(--nano-duration) var(--ease-nano),
+        filter 1.4s var(--ease-nano),
+        opacity .38s ease;
+      will-change: clip-path;
+    }
+
+    .graduation-photo.is-transformed .helmet-piece {
+      opacity: .98;
+      transform: translateY(0) scale(1);
+      clip-path: inset(0 0 0 0);
+      filter: saturate(1.24) contrast(1.16) brightness(1.12);
+    }
+
+    /* Single helmet mask: clipped from 100% to 0% so it always builds from bottom to top. */
+    .helmet-piece.shell {
+      opacity: .98;
+      transform-origin: 50% 88%;
+    }
+
+    .graduation-photo.is-transformed .helmet-piece.shell {
+      opacity: .98;
+    }
+
+    /* Invisible medal hotspot: when helmet is worn, click the medal to reverse/remove it. */
+    .medal-toggle {
+      position: absolute;
+      left: 50%;
+      top: 61.5%;
+      width: 19%;
+      height: 9%;
+      padding: 0;
+      opacity: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .graduation-photo.is-transformed .medal-toggle {
+      pointer-events: auto;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .graduation-photo {
+        border-radius: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .graduation-photo,
+      .helmet-rig::before,
+      .helmet-piece {
+        transition-duration: .01ms;
+        transition-delay: 0s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="portfolio-card" aria-label="Portfolio graduation photo">
+    <figure class="graduation-photo" role="button" tabindex="0" aria-label="Wear Iron Man helmet">
+      <img src="Graduation Picture.jpg" alt="Graduation portrait" />
+
+      <div class="helmet-rig" aria-hidden="true">
+        <span class="helmet-piece shell"></span>
+      </div>
+      <button class="medal-toggle" type="button" aria-label="Remove Iron Man helmet"></button>
+    </figure>
+  </main>
+  <script>
+    const graduationPhoto = document.querySelector(".graduation-photo");
+    const medalToggle = document.querySelector(".medal-toggle");
+
+    function wearHelmet() {
+      graduationPhoto.classList.add("is-transformed");
+      graduationPhoto.setAttribute("aria-label", "Iron Man helmet worn. Click the medal to remove it.");
+    }
+
+    function removeHelmet() {
+      graduationPhoto.classList.remove("is-transformed");
+      graduationPhoto.setAttribute("aria-label", "Wear Iron Man helmet");
+    }
+
+    function clickedMedal(event) {
+      const rect = graduationPhoto.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+      return x >= 40 && x <= 60 && y >= 56 && y <= 67;
+    }
+
+    graduationPhoto.addEventListener("click", (event) => {
+      if (graduationPhoto.classList.contains("is-transformed")) {
+        if (clickedMedal(event)) {
+          removeHelmet();
+        }
+      } else {
+        wearHelmet();
+      }
+    });
+
+    medalToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      removeHelmet();
+    });
+
+    graduationPhoto.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (graduationPhoto.classList.contains("is-transformed")) {
+          removeHelmet();
+        } else {
+          wearHelmet();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
