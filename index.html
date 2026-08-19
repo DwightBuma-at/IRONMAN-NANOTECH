@@ -15,7 +15,6 @@
       --ease-nano: cubic-bezier(.45, 0, .12, 1);
       --nano-duration: 3.6s;
       --helmet-src: url("ironman-removebg-preview.png");
-      --suit-src: url("ironman-body-removebg.png");
     }
 
     * {
@@ -139,46 +138,6 @@
       opacity: .98;
     }
 
-    /* Body suit rig: same nanotech build-up as the helmet, covering the torso down.
-       Adjust --suit-x/y/w/h if the source portrait changes. */
-    .suit-rig {
-      --suit-x: 50%;
-      --suit-y: 77%;
-      --suit-w: 78%;
-      --suit-h: 82%;
-      position: absolute;
-      left: var(--suit-x);
-      top: var(--suit-y);
-      width: var(--suit-w);
-      height: var(--suit-h);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .34));
-    }
-
-    .suit-piece {
-      position: absolute;
-      inset: 0;
-      opacity: .98;
-      background-image: var(--suit-src);
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-position: center;
-      filter: saturate(1.16) contrast(1.08) brightness(1.06);
-      clip-path: inset(100% 0 0 0);
-      transition:
-        clip-path var(--nano-duration) var(--ease-nano),
-        filter 1.4s var(--ease-nano),
-        opacity .38s ease;
-      will-change: clip-path;
-    }
-
-    .graduation-photo.is-transformed .suit-piece {
-      clip-path: inset(0 0 0 0);
-      filter: saturate(1.24) contrast(1.16) brightness(1.12);
-    }
-
     /* Invisible medal hotspot: when helmet is worn, click the medal to reverse/remove it. */
     .medal-toggle {
       position: absolute;
@@ -214,8 +173,7 @@
     @media (prefers-reduced-motion: reduce) {
       .graduation-photo,
       .helmet-rig::before,
-      .helmet-piece,
-      .suit-piece {
+      .helmet-piece {
         transition-duration: .01ms;
         transition-delay: 0s;
       }
@@ -227,9 +185,6 @@
     <figure class="graduation-photo" role="button" tabindex="0" aria-label="Wear Iron Man helmet">
       <img src="Graduation Picture.jpg" alt="Graduation portrait" />
 
-      <div class="suit-rig" aria-hidden="true">
-        <span class="suit-piece"></span>
-      </div>
       <div class="helmet-rig" aria-hidden="true">
         <span class="helmet-piece shell"></span>
       </div>
