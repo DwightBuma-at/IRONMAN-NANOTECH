@@ -144,8 +144,11 @@
     .suit-rig {
       --suit-x: 50%;
       --suit-y: 77%;
-      --suit-w: 78%;
-      --suit-h: 82%;
+      --suit-w: 84%;
+      --suit-h: 88%;
+      /* Medal position expressed in suit-rig coordinates. */
+      --medal-x: 50%;
+      --medal-y: 32%;
       position: absolute;
       left: var(--suit-x);
       top: var(--suit-y);
@@ -166,7 +169,7 @@
       background-size: 100% 100%;
       background-position: center;
       filter: saturate(1.16) contrast(1.08) brightness(1.06);
-      clip-path: inset(100% 0 0 0);
+      clip-path: circle(0% at var(--medal-x) var(--medal-y));
       transition:
         clip-path var(--nano-duration) var(--ease-nano),
         filter 1.4s var(--ease-nano),
@@ -175,7 +178,7 @@
     }
 
     .graduation-photo.is-transformed .suit-piece {
-      clip-path: inset(0 0 0 0);
+      clip-path: circle(135% at var(--medal-x) var(--medal-y));
       filter: saturate(1.24) contrast(1.16) brightness(1.12);
     }
 
