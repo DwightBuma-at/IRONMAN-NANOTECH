@@ -259,10 +259,9 @@
     }
 
     graduationPhoto.addEventListener("click", (event) => {
+      if (!clickedMedal(event)) return;
       if (graduationPhoto.classList.contains("is-transformed")) {
-        if (clickedMedal(event)) {
-          removeHelmet();
-        }
+        removeHelmet();
       } else {
         wearHelmet();
       }
